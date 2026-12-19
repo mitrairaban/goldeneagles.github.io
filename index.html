@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE GOLDEN EAGLES | Clandestine Intelligence Directorate</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#07080a',
+              900: '#0b0d11',
+              800: '#12151c',
+              700: '#1a1f29',
+              600: '#252c3a',
+            },
+            gold: {
+              300: '#fde047',
+              400: '#facc15',
+              500: '#d4af37',
+              600: '#b59224',
+              700: '#8a6d14',
+            }
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'scanline': 'scanline 8s linear infinite',
+          },
+          keyframes: {
+            scanline: {
+              '0%': { transform: 'translateY(-100%)' },
+              '100%': { transform: 'translateY(100vh)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-obsidian-950 text-slate-200 font-sans antialiased selection:bg-gold-500 selection:text-obsidian-950 overflow-x-hidden">
+
+  <!-- Subtle Tactical Grid & Scanline Overlay -->
+  <div class="fixed inset-0 pointer-events-none z-0 opacity-20" style="background-image: radial-gradient(#d4af37 0.75px, transparent 0.75px); background-size: 28px 28px;"></div>
+  <div class="fixed inset-0 pointer-events-none z-50 overflow-hidden opacity-10">
+    <div class="w-full h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent animate-scanline"></div>
+  </div>
+
+  <!-- Custom Notification Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- Top Navigation Bar (GitHub Pages / Repo Inspired Header) -->
+  <header class="sticky top-0 z-40 bg-obsidian-900/90 backdrop-blur-md border-b border-obsidian-700/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand / Emblem -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-gold-500/20 to-obsidian-800 border border-gold-500/50 flex items-center justify-center shadow-lg shadow-gold-500/10 group-hover:border-gold-400 transition-all">
+            <!-- Custom Golden Eagle Emblem SVG -->
+            <svg class="w-6 h-6 text-gold-500 group-hover:text-gold-400 transition-transform group-hover:scale-105" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L4 7l3 4-4 3 6 2 3 6 3-6 6-2-4-3 3-4-8-5z" />
+              <circle cx="12" cy="11" r="2" fill="currentColor" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold tracking-wider text-white text-sm sm:text-base">THE GOLDEN EAGLES</span>
+              <span class="hidden sm:inline-block text-[10px] font-mono px-2 py-0.5 rounded-full bg-gold-500/10 text-gold-400 border border-gold-500/30">v4.19-CLASSIFIED</span>
+            </div>
+            <p class="text-[11px] font-mono text-slate-400 hidden sm:block">directorate // kolkata-sector-v-node</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+          <a href="#terminal-section" class="px-3 py-2 rounded-lg text-slate-300 hover:text-gold-400 hover:bg-obsidian-800 transition-colors flex items-center gap-1.5">
+            <i data-lucide="terminal" class="w-4 h-4 text-gold-500"></i> Terminal
+          </a>
+          <a href="#missions-section" class="px-3 py-2 rounded-lg text-slate-300 hover:text-gold-400 hover:bg-obsidian-800 transition-colors flex items-center gap-1.5">
+            <i data-lucide="crosshair" class="w-4 h-4 text-gold-500"></i> Operations
+          </a>
+          <a href="#dossiers-section" class="px-3 py-2 rounded-lg text-slate-300 hover:text-gold-400 hover:bg-obsidian-800 transition-colors flex items-center gap-1.5">
+            <i data-lucide="folder-lock" class="w-4 h-4 text-gold-500"></i> Dossiers
+          </a>
+          <a href="#cipher-section" class="px-3 py-2 rounded-lg text-slate-300 hover:text-gold-400 hover:bg-obsidian-800 transition-colors flex items-center gap-1.5">
+            <i data-lucide="key-round" class="w-4 h-4 text-gold-500"></i> Cipher Lab
+          </a>
+          <a href="#recruit-section" class="px-3 py-2 rounded-lg text-slate-300 hover:text-gold-400 hover:bg-obsidian-800 transition-colors flex items-center gap-1.5">
+            <i data-lucide="user-plus" class="w-4 h-4 text-gold-500"></i> Enlist
+          </a>
+        </nav>
+
+        <!-- Clearance Badge & Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <div id="nav-clearance-badge" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-obsidian-800 border border-obsidian-600 text-xs font-mono">
+            <span id="clearance-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+            <span class="text-slate-400 hidden sm:inline">CLEARANCE:</span>
+            <span id="clearance-label" class="text-gold-400 font-bold">LEVEL 1 (PUBLIC)</span>
+          </div>
+
+          <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg bg-obsidian-800 border border-obsidian-700 text-slate-300 hover:text-gold-400">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-obsidian-900 border-b border-obsidian-700 px-4 pt-2 pb-4 space-y-1">
+      <a href="#terminal-section" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-obsidian-800 hover:text-gold-400">01 // Clearance Terminal</a>
+      <a href="#missions-section" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-obsidian-800 hover:text-gold-400">02 // Active Operations</a>
+      <a href="#dossiers-section" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-obsidian-800 hover:text-gold-400">03 // Agent Dossiers</a>
+      <a href="#cipher-section" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-obsidian-800 hover:text-gold-400">04 // Cipher Encoder</a>
+      <a href="#recruit-section" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-obsidian-800 hover:text-gold-400">05 // Recruitment Portal</a>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main id="top" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-20">
+
+    <!-- HERO SECTION -->
+    <section class="relative rounded-2xl bg-gradient-to-b from-obsidian-800/90 to-obsidian-900/95 border border-obsidian-700 p-6 sm:p-10 lg:p-14 overflow-hidden shadow-2xl">
+      <!-- Decorative Corner Brackets -->
+      <div class="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-gold-500/60 rounded-tl"></div>
+      <div class="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-gold-500/60 rounded-tr"></div>
+      <div class="absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-gold-500/60 rounded-bl"></div>
+      <div class="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-gold-500/60 rounded-br"></div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-mono">
+            <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+            <span>EYES ONLY // BENGAL SHADOW DIRECTORATE</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+            From the Shadows, <br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-500 to-amber-600">
+              We Watch Everything.
+            </span>
+          </h1>
+
+          <p class="text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Founded in 2021 under Directive 00-AURELIA out of Kolkata Sector V, <strong class="text-slate-200">The Golden Eagles</strong> operate covertly across West Bengal—from the Himalayan Darjeeling ridge and Siliguri Corridor to the Sundarbans delta and Haldia port—neutralizing cyber, maritime, and syndicate threats before they reach the daylight.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#terminal-section" class="px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-sm tracking-wide transition-all shadow-lg shadow-gold-500/20 flex items-center gap-2">
+              <i data-lucide="terminal" class="w-4 h-4"></i>
+              AUTHENTICATE CLEARANCE
+            </a>
+            <a href="#missions-section" class="px-6 py-3 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-slate-200 border border-obsidian-600 font-semibold text-sm tracking-wide transition-all flex items-center gap-2">
+              <i data-lucide="radar" class="w-4 h-4 text-gold-400"></i>
+              LIVE OPERATIONS
+            </a>
+          </div>
+
+          <!-- GitHub Repository Telemetry Bar -->
+          <div class="pt-4 border-t border-obsidian-700/80 flex flex-wrap gap-6 text-xs font-mono text-slate-400">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>HOOGHLY-RELAY: <strong class="text-slate-200">ONLINE (99.98%)</strong></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="git-branch" class="w-3.5 h-3.5 text-gold-500"></i>
+              <span>HQ NODE: <strong class="text-slate-200">KOLKATA // SECTOR-V</strong></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-gold-500"></i>
+              <span>ZULU TIME: <strong id="zulu-clock" class="text-gold-400">00:00:00Z</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Emblem / Tactical Telemetry Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-obsidian-950/90 border border-obsidian-700 p-6 relative overflow-hidden">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-4 pb-3 border-b border-obsidian-800">
+              <span>SIGIL // WB-KOL-01</span>
+              <span class="text-gold-400">ENCRYPTED-AES-512</span>
+            </div>
+
+            <!-- Large Golden Eagle Crest SVG -->
+            <div class="py-6 flex flex-col items-center justify-center relative">
+              <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-b from-gold-500/15 to-transparent border border-gold-500/30 flex items-center justify-center relative">
+                <div class="absolute inset-2 rounded-full border border-dashed border-gold-500/30 animate-spin" style="animation-duration: 30s;"></div>
+                <svg class="w-24 h-24 sm:w-28 sm:h-28 text-gold-500 drop-shadow-[0_0_15px_rgba(212,175,55,0.4)]" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polygon points="50,8 90,30 90,70 50,92 10,70 10,30" stroke-opacity="0.4" />
+                  <path d="M50 20 L22 38 L34 50 L20 62 L44 66 L50 82 L56 66 L80 62 L66 50 L78 38 Z" fill="rgba(212,175,55,0.12)" />
+                  <path d="M50 32 L42 46 L50 54 L58 46 Z" fill="#d4af37" />
+                  <circle cx="50" cy="26" r="2.5" fill="#fde047" />
+                </svg>
+              </div>
+              <p class="mt-4 font-mono text-xs tracking-[0.25em] text-gold-400 uppercase">Aquila Aurea Custodit</p>
+            </div>
+
+            <!-- Quick Telemetry Metrics -->
+            <div class="grid grid-cols-3 gap-2 pt-3 border-t border-obsidian-800 text-center font-mono">
+              <div class="p-2 rounded-lg bg-obsidian-900">
+                <div class="text-lg font-bold text-white">08</div>
+                <div class="text-[10px] text-slate-400">WB NODES</div>
+              </div>
+              <div class="p-2 rounded-lg bg-obsidian-900">
+                <div class="text-lg font-bold text-gold-400">2021</div>
+                <div class="text-[10px] text-slate-400">FOUNDED</div>
+              </div>
+              <div class="p-2 rounded-lg bg-obsidian-900">
+                <div class="text-lg font-bold text-emerald-400">100%</div>
+                <div class="text-[10px] text-slate-400">CONTAINMENT</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: INTERACTIVE CLEARANCE TERMINAL -->
+    <section id="terminal-section" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-mono text-gold-500 uppercase tracking-widest mb-1">01 // SECURITY GATEWAY</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Clearance Authentication Terminal</h2>
+        </div>
+        <p class="text-sm text-slate-400 max-w-md">
+          Enter commands or elevate your security clearance to unlock classified dossiers and override redactions across the network.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-obsidian-900 border border-obsidian-700 overflow-hidden shadow-xl">
+        <!-- Terminal Window Title Bar -->
+        <div class="bg-obsidian-800 px-4 py-3 border-b border-obsidian-700 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+            <span class="ml-2 text-xs font-mono text-slate-400">eagle-sec@blackvault:~ (bash)</span>
+          </div>
+          <div class="flex items-center gap-3 text-xs font-mono text-slate-500">
+            <button type="button" id="toggle-auth-drawer-btn" class="px-2.5 py-1 rounded bg-gold-500/15 hover:bg-gold-500/25 text-gold-400 border border-gold-500/30 transition flex items-center gap-1.5">
+              <i data-lucide="key-round" class="w-3 h-3"></i>
+              <span>CREDENTIAL VAULT</span>
+            </button>
+            <div class="hidden sm:flex items-center gap-1.5">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-gold-500"></i>
+              <span>SHA-256 ZERO-KNOWLEDGE AUTH</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dual-Field Secure Credential Bar -->
+        <form id="credential-vault-form" class="bg-obsidian-950/95 px-4 py-3.5 border-b border-obsidian-800 grid sm:grid-cols-12 gap-3 items-center">
+          <div class="sm:col-span-5 relative">
+            <label for="vault-username" class="sr-only">Operative Username</label>
+            <div class="flex items-center rounded-lg bg-obsidian-900 border border-obsidian-700 focus-within:border-gold-500 px-3 py-2">
+              <i data-lucide="user-check" class="w-4 h-4 text-slate-500 mr-2 shrink-0"></i>
+              <input
+                type="text"
+                id="vault-username"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Operative Username (Optional for Level 3)"
+                class="w-full bg-transparent text-xs font-mono text-slate-200 focus:outline-none placeholder:text-slate-600"
+              />
+            </div>
+          </div>
+          <div class="sm:col-span-5 relative">
+            <label for="vault-password" class="sr-only">Clearance Passcode</label>
+            <div class="flex items-center rounded-lg bg-obsidian-900 border border-obsidian-700 focus-within:border-gold-500 px-3 py-2">
+              <i data-lucide="lock" class="w-4 h-4 text-slate-500 mr-2 shrink-0"></i>
+              <input
+                type="password"
+                id="vault-password"
+                required
+                autocomplete="new-password"
+                placeholder="Clearance Passcode"
+                class="w-full bg-transparent text-xs font-mono text-slate-200 focus:outline-none placeholder:text-slate-600"
+              />
+            </div>
+          </div>
+          <div class="sm:col-span-2 flex gap-2">
+            <button type="submit" class="w-full py-2 px-3 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-mono font-bold text-xs transition flex items-center justify-center gap-1.5">
+              <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+              <span>VERIFY</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Terminal Output Log -->
+        <div id="terminal-output" class="p-5 font-mono text-xs sm:text-sm space-y-2 h-72 overflow-y-auto bg-obsidian-950/90 text-slate-300">
+          <div class="text-gold-400">THE GOLDEN EAGLES // BENGAL TACTICAL OS v4.19 [EST. 2021 // KOLKATA HQ]</div>
+          <div class="text-slate-400">Connection established via Salt Lake Sector V encrypted relay. Current Clearance: <span class="text-amber-400 font-bold">LEVEL 1 (PUBLIC)</span>.</div>
+          <div class="text-slate-400">Use the <span class="text-gold-400">Credential Vault</span> above or type <span class="text-gold-400">help</span>, <span class="text-gold-400">nodes</span>, or <span class="text-gold-400">auth &lt;username&gt; | &lt;passcode&gt;</span>.</div>
+          <div class="border-b border-obsidian-800 my-2"></div>
+        </div>
+
+        <!-- Terminal Input Form -->
+        <form id="terminal-form" class="bg-obsidian-900 px-4 py-3 border-t border-obsidian-700 flex items-center gap-3">
+          <span class="font-mono text-gold-500 text-sm font-bold select-none">eagle@kolkata:~$</span>
+          <input
+            type="text"
+            id="terminal-input"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Enter command (help, status, nodes, login, auth <user> | <pass>, scan, clear)..."
+            class="w-full bg-transparent text-slate-100 font-mono text-sm focus:outline-none placeholder:text-slate-600"
+          />
+          <button type="submit" class="px-4 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-mono font-bold text-xs transition">
+            EXEC
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ACTIVE MISSIONS BOARD -->
+    <section id="missions-section" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-mono text-gold-500 uppercase tracking-widest mb-1">02 // WEST BENGAL THEATRE</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Active Operations Board</h2>
+        </div>
+
+        <!-- Status Filter Controls -->
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter operations by status">
+          <button data-filter="ALL" class="mission-filter-btn active px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-gold-500 text-obsidian-950 transition">
+            ALL OPS (6)
+          </button>
+          <button data-filter="ACTIVE" class="mission-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-obsidian-800 text-slate-300 hover:bg-obsidian-700 border border-obsidian-700 transition">
+            ACTIVE
+          </button>
+          <button data-filter="COVERT" class="mission-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-obsidian-800 text-slate-300 hover:bg-obsidian-700 border border-obsidian-700 transition">
+            COVERT
+          </button>
+          <button data-filter="COMPROMISED" class="mission-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-obsidian-800 text-slate-300 hover:bg-obsidian-700 border border-obsidian-700 transition">
+            COMPROMISED
+          </button>
+          <button data-filter="COMPLETED" class="mission-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-obsidian-800 text-slate-300 hover:bg-obsidian-700 border border-obsidian-700 transition">
+            ARCHIVED
+          </button>
+        </div>
+      </div>
+
+      <!-- Missions Grid -->
+      <div id="missions-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 3: AGENT DOSSIERS WITH REDACTED TEXT REVEALS -->
+    <section id="dossiers-section" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-mono text-gold-500 uppercase tracking-widest mb-1">03 // PERSONNEL ARCHIVE</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Field Operative Dossiers</h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-mono text-slate-400">Hover or tap black bars to declassify</span>
+          <button id="toggle-all-redactions-btn" class="px-3.5 py-2 rounded-lg text-xs font-mono bg-obsidian-800 hover:bg-obsidian-700 text-gold-400 border border-gold-500/30 transition flex items-center gap-1.5">
+            <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+            <span>DECLASSIFY ALL</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dossiers Grid -->
+      <div id="dossiers-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 4: SECURE ENCRYPTED MESSAGE DECODER / ENCODER -->
+    <section id="cipher-section" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-mono text-gold-500 uppercase tracking-widest mb-1">04 // CRYPTOGRAPHY SUITE</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Aurelia Cipher Encoder & Decoder</h2>
+        </div>
+        <p class="text-sm text-slate-400 max-w-md">
+          Encrypt field transmissions using Golden Eagle Polyalphabetic Shift or Hex-XOR protocols before dead-drop dispatch.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-obsidian-900 border border-obsidian-700 p-6 sm:p-8 shadow-xl">
+        <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Input Panel -->
+          <div class="lg:col-span-5 flex flex-col space-y-3">
+            <div class="flex items-center justify-between">
+              <label for="cipher-input" class="text-xs font-mono font-bold text-slate-300 uppercase">Source Payload</label>
+              <button type="button" id="load-sample-cipher" class="text-xs font-mono text-gold-400 hover:underline">
+                Load Intercepted Sample
+              </button>
+            </div>
+            <textarea
+              id="cipher-input"
+              rows="5"
+              placeholder="Enter plaintext intelligence or paste encrypted cipher..."
+              class="w-full flex-1 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-gold-500 p-4 font-mono text-sm text-slate-200 focus:outline-none resize-none"
+            >RENDEZVOUS AT SHIBPUR BOTANICAL PIER 0400 IST. SECURE THE HALDIA MANIFEST.</textarea>
+          </div>
+
+          <!-- Controls Center Column -->
+          <div class="lg:col-span-2 flex flex-col justify-center gap-3">
+            <div>
+              <label for="cipher-key" class="block text-[11px] font-mono text-slate-400 mb-1 uppercase">Cipher Key</label>
+              <input
+                type="text"
+                id="cipher-key"
+                value="EAGLE"
+                maxlength="16"
+                class="w-full rounded-lg bg-obsidian-950 border border-obsidian-700 focus:border-gold-500 px-3 py-2 font-mono text-xs text-gold-400 uppercase focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="cipher-algo" class="block text-[11px] font-mono text-slate-400 mb-1 uppercase">Protocol</label>
+              <select id="cipher-algo" class="w-full rounded-lg bg-obsidian-950 border border-obsidian-700 focus:border-gold-500 px-2.5 py-2 font-mono text-xs text-slate-200 focus:outline-none">
+                <option value="vigenere">AURELIA-SHIFT</option>
+                <option value="hex">HEX-XOR STREAM</option>
+              </select>
+            </div>
+
+            <button type="button" id="btn-encrypt" class="w-full py-2.5 px-3 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-mono font-bold text-xs transition flex items-center justify-center gap-1.5">
+              <i data-lucide="lock" class="w-3.5 h-3.5"></i> ENCRYPT
+            </button>
+            <button type="button" id="btn-decrypt" class="w-full py-2.5 px-3 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 text-gold-400 border border-gold-500/40 font-mono font-bold text-xs transition flex items-center justify-center gap-1.5">
+              <i data-lucide="unlock" class="w-3.5 h-3.5"></i> DECRYPT
+            </button>
+          </div>
+
+          <!-- Output Panel -->
+          <div class="lg:col-span-5 flex flex-col space-y-3">
+            <div class="flex items-center justify-between">
+              <label for="cipher-output" class="text-xs font-mono font-bold text-gold-400 uppercase">Transmitted Output</label>
+              <button type="button" id="copy-cipher-btn" class="text-xs font-mono text-slate-300 hover:text-gold-400 flex items-center gap-1 transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Output
+              </button>
+            </div>
+            <textarea
+              id="cipher-output"
+              rows="5"
+              readonly
+              placeholder="Processed output appears here..."
+              class="w-full flex-1 rounded-xl bg-obsidian-950 border border-obsidian-700 p-4 font-mono text-sm text-emerald-400 focus:outline-none resize-none"
+            ></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: RECRUITMENT APPLICATION FORM -->
+    <section id="recruit-section" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-mono text-gold-500 uppercase tracking-widest mb-1">05 // INITIATION PROTOCOL</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Candidate Enlistment Dossier</h2>
+        </div>
+        <p class="text-sm text-slate-400 max-w-md">
+          Think you possess the discipline to serve in the Golden Eagles? Submit your encrypted candidacy packet for vetting.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-obsidian-900 border border-obsidian-700 p-6 sm:p-8 shadow-xl">
+        <form id="recruitment-form" class="space-y-6">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div>
+              <label for="rec-codename" class="block text-xs font-mono text-slate-300 uppercase mb-2">Proposed Codename *</label>
+              <input
+                type="text"
+                id="rec-codename"
+                required
+                placeholder="e.g., PEREGRINE"
+                class="w-full rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-gold-500 px-4 py-3 text-sm text-white font-mono focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="rec-contact" class="block text-xs font-mono text-slate-300 uppercase mb-2">Dead-Drop / PGP Email *</label>
+              <input
+                type="email"
+                id="rec-contact"
+                required
+                placeholder="operative@proton.me"
+                class="w-full rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-gold-500 px-4 py-3 text-sm text-white font-mono focus:outline-none"
+              />
+            </div>
+
+            <div class="sm:col-span-2 lg:col-span-1">
+              <label for="rec-specialty" class="block text-xs font-mono text-slate-300 uppercase mb-2">Primary Division *</label>
+              <select
+                id="rec-specialty"
+                required
+                class="w-full rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-gold-500 px-4 py-3 text-sm text-white font-mono focus:outline-none"
+              >
+                <option value="SIGINT & Cyber Warfare">SIGINT & Cyber Warfare</option>
+                <option value="Clandestine Field Extraction">Clandestine Field Extraction</option>
+                <option value="Cryptanalysis & Counter-Intel">Cryptanalysis & Counter-Intel</option>
+                <option value="Orbital Reconnaissance">Orbital Reconnaissance</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="rec-statement" class="block text-xs font-mono text-slate-300 uppercase mb-2">Field Experience & Psychological Readiness *</label>
+            <textarea
+              id="rec-statement"
+              rows="3"
+              required
+              placeholder="Detail languages spoken, tactical certifications, or prior covert operations..."
+              class="w-full rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-gold-500 p-4 text-sm text-white focus:outline-none"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-obsidian-800">
+            <label class="flex items-start gap-3 cursor-pointer select-none">
+              <input type="checkbox" required class="mt-1 w-4 h-4 rounded accent-gold-500 bg-obsidian-950 border-obsidian-700" />
+              <span class="text-xs text-slate-400">
+                I acknowledge the <span class="text-gold-400">Oath of Silence</span>. Upon acceptance, all prior civilian records will be expunged.
+              </span>
+            </label>
+
+            <button
+              type="submit"
+              class="px-7 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-sm tracking-wide transition shadow-lg shadow-gold-500/20 flex items-center justify-center gap-2 shrink-0"
+            >
+              <i data-lucide="send" class="w-4 h-4"></i>
+              TRANSMIT PACKET
+            </button>
+          </div>
+        </form>
+
+        <!-- Post-Submission Receipt Card (Hidden Initially) -->
+        <div id="recruitment-receipt" class="hidden mt-6 p-5 rounded-xl bg-emerald-950/30 border border-emerald-500/40 font-mono text-xs space-y-2">
+          <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm">
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            <span>ENCRYPTED DOSSIER LOGGED IN BLACK VAULT</span>
+          </div>
+          <p class="text-slate-300">Tracking Hash: <span id="receipt-hash" class="text-gold-400 font-bold"></span></p>
+          <p class="text-slate-400">Do not attempt to contact the Directorate. If selected, an operative will initiate contact within 72 hours.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-obsidian-800 bg-obsidian-950/95 mt-20 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="text-gold-500 font-bold">THE GOLDEN EAGLES</span>
+        <span>//</span>
+        <span>EST. 2021 // KOLKATA HQ, WEST BENGAL</span>
+      </div>
+      <div>
+        Hosted on <span class="text-slate-300">GitHub Pages</span> &bull; Bengal Regional Intelligence Node
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Application Logic -->
+  <script>
+    // ==========================================
+    // 1. STATE & DATA REPOSITORY
+    // ==========================================
+    let currentClearance = 1; // 1 = Public, 2 = Level 2, 3 = Level 3, 4 = Eagle, 5 = Golden
+    let activeOperativeName = null;
+    let allDeclassified = false;
+
+    const CLEARANCE_TIERS = {
+      1: { name: 'PUBLIC', label: 'LEVEL 1 (PUBLIC)', badgeClass: 'text-gold-400 font-bold', dotClass: 'w-2 h-2 rounded-full bg-amber-500 animate-pulse' },
+      2: { name: 'LEVEL 2', label: 'LEVEL 2', badgeClass: 'text-sky-400 font-bold', dotClass: 'w-2 h-2 rounded-full bg-sky-400 animate-pulse' },
+      3: { name: 'LEVEL 3', label: 'LEVEL 3', badgeClass: 'text-indigo-400 font-bold', dotClass: 'w-2 h-2 rounded-full bg-indigo-400 animate-pulse' },
+      4: { name: 'EAGLE', label: 'LEVEL 4 (EAGLE)', badgeClass: 'text-amber-300 font-bold', dotClass: 'w-2 h-2 rounded-full bg-amber-300 animate-pulse' },
+      5: { name: 'GOLDEN', label: 'LEVEL 5 (GOLDEN)', badgeClass: 'text-emerald-400 font-bold', dotClass: 'w-2 h-2 rounded-full bg-emerald-400 animate-ping' }
+    };
+
+    const missionsData = [
+      {
+        id: "OP-774",
+        codename: "OPERATION HOOGHLY WATCH",
+        sector: "KOLKATA // SALT LAKE SECTOR V & HOWRAH",
+        status: "ACTIVE",
+        threat: "HIGH",
+        clearanceReq: 1,
+        summary: "Monitoring dark-fiber financial relays across Salt Lake Sector V and riverfront transit nodes near Howrah Bridge.",
+        lead: "AGENT KESTREL"
+      },
+      {
+        id: "OP-819",
+        codename: "OPERATION MIST CORRIDOR",
+        sector: "SILIGURI & DARJEELING // NORTH BENGAL",
+        status: "COVERT",
+        threat: "CRITICAL",
+        clearanceReq: 2,
+        summary: "LEVEL 2 RECON: High-altitude signals interception from Tiger Hill listening post guarding the Siliguri Chicken's Neck corridor.",
+        lead: "AGENT SPECTRE"
+      },
+      {
+        id: "OP-602",
+        codename: "OPERATION MANGROVE GHOST",
+        sector: "SUNDARBANS // SOUTH 24 PARGANAS",
+        status: "COVERT",
+        threat: "SEVERE",
+        clearanceReq: 3,
+        summary: "LEVEL 3 STRIKE: Amphibious covert recon through Gosaba tidal creeks to dismantle an offshore smuggling repeater.",
+        lead: "AGENT VANGUARD"
+      },
+      {
+        id: "OP-738",
+        codename: "OPERATION CRIMSON FURNACE",
+        sector: "DURGAPUR & ASANSOL // PASCHIM BARDHAMAN",
+        status: "COMPROMISED",
+        threat: "SEVERE",
+        clearanceReq: 4,
+        summary: "EAGLE COUNTER-INTEL: Emergency extraction of deep-cover asset following industrial grid telemetry breach in Durgapur.",
+        lead: "AGENT VALKYRIE"
+      },
+      {
+        id: "OP-905",
+        codename: "OPERATION BAY SENTINEL",
+        sector: "HALDIA PORT // PURBA MEDINIPUR",
+        status: "ACTIVE",
+        threat: "MODERATE",
+        clearanceReq: 1,
+        summary: "Maritime container acoustic scanning and subsea fiber-optic protection along the Haldia estuary dockyards.",
+        lead: "AGENT CIPHER"
+      },
+      {
+        id: "OP-990",
+        codename: "OPERATION BLACK CITADEL",
+        sector: "ALIPORE & KHARAGPUR // BLACK VAULT",
+        status: "COVERT",
+        threat: "CRITICAL",
+        clearanceReq: 5,
+        summary: "GOLDEN BLACK-OP: Air-gapped quantum decryption containment beneath Alipore Vault linked to Kharagpur research node.",
+        lead: "DIRECTORATE COMMAND"
+      }
+    ];
+
+    const dossiersData = [
+      {
+        code: "GE-001",
+        codename: "KESTREL",
+        role: "Senior Field Saboteur",
+        origin: "Shibpur, Howrah (WB)",
+        realName: "Ananya Chatterjee",
+        specialty: "Urban Riverfront Infiltration & Asset Extraction",
+        status: "IN FIELD",
+        missionsCount: 42,
+        clearanceReq: 2,
+        note: "LEVEL 2 INTEL: Joined founding 2021 Kolkata cohort; neutralised Howrah dockyard syndicates."
+      },
+      {
+        code: "GE-007",
+        codename: "CIPHER",
+        role: "Lead Cryptanalyst",
+        origin: "Salt Lake, Kolkata (WB)",
+        realName: "Arjun Sengupta",
+        specialty: "Zero-Day Exploitation & Quantum Decryption",
+        status: "ON STANDBY",
+        missionsCount: 29,
+        clearanceReq: 3,
+        note: "LEVEL 3 INTEL: Operates out of Sector V subterranean server bunker; cracked Obsidian Lattice."
+      },
+      {
+        code: "GE-013",
+        codename: "VALKYRIE",
+        role: "Counter-Intelligence Handler",
+        origin: "Kurseong, Darjeeling (WB)",
+        realName: "Tenzing Lepcha",
+        specialty: "Border Reconnaissance & Psychological Profiling",
+        status: "ACTIVE",
+        missionsCount: 51,
+        clearanceReq: 4,
+        note: "EAGLE INTEL: Commands 18 deep-cover informants from Siliguri corridor to Haldia port."
+      }
+    ];
+
+    const dossiersData = [
+      {
+        code: "GE-001",
+        codename: "KESTREL",
+        role: "Senior Field Saboteur",
+        origin: "Shibpur, Howrah (WB)",
+        realName: "Ananya Chatterjee",
+        specialty: "Urban Riverfront Infiltration & Asset Extraction",
+        status: "IN FIELD",
+        missionsCount: 42,
+        clearanceReq: 2,
+        note: "SCOUT INTEL: Joined founding 2021 Kolkata cohort; neutralised Howrah dockyard syndicates."
+      },
+      {
+        code: "GE-007",
+        codename: "CIPHER",
+        role: "Lead Cryptanalyst",
+        origin: "Salt Lake, Kolkata (WB)",
+        realName: "Arjun Sengupta",
+        specialty: "Zero-Day Exploitation & Quantum Decryption",
+        status: "ON STANDBY",
+        missionsCount: 29,
+        clearanceReq: 3,
+        note: "TALON INTEL: Operates out of Sector V subterranean server bunker; cracked Obsidian Lattice."
+      },
+      {
+        code: "GE-013",
+        codename: "VALKYRIE",
+        role: "Counter-Intelligence Handler",
+        origin: "Kurseong, Darjeeling (WB)",
+        realName: "Tenzing Lepcha",
+        specialty: "Border Reconnaissance & Psychological Profiling",
+        status: "ACTIVE",
+        missionsCount: 51,
+        clearanceReq: 4,
+        note: "AEGIS INTEL: Commands 18 deep-cover informants from Siliguri corridor to Haldia port."
+      }
+    ];
+
+    const dossiersData = [
+      {
+        code: "GE-001",
+        codename: "KESTREL",
+        role: "Senior Field Saboteur",
+        origin: "Edinburgh, UK",
+        realName: "Eleanor Vance",
+        specialty: "Close-Quarters Infiltration & Asset Extraction",
+        status: "IN FIELD",
+        missionsCount: 42,
+        clearanceReq: 2,
+        note: "SCOUT INTEL: Survived 2023 Prague bridge ambush; carries prototype grapnel watch."
+      },
+      {
+        code: "GE-007",
+        codename: "CIPHER",
+        role: "Lead Cryptanalyst",
+        origin: "Reykjavik, Iceland",
+        realName: "Soren Lindqvist",
+        specialty: "Zero-Day Exploitation & Quantum Decryption",
+        status: "ON STANDBY",
+        missionsCount: 29,
+        clearanceReq: 3,
+        note: "TALON INTEL: Cracked the Syndicate's 4096-bit Obsidian Lattice in 11 minutes."
+      },
+      {
+        code: "GE-013",
+        codename: "VALKYRIE",
+        role: "Counter-Intelligence Handler",
+        origin: "Geneva, Switzerland",
+        realName: "Nadia Al-Mansoor",
+        specialty: "Deep-Cover Diplomacy & Psychological Profiling",
+        status: "ACTIVE",
+        missionsCount: 51,
+        clearanceReq: 4,
+        note: "AEGIS INTEL: Fluent in 9 languages; controls 18 deep-cover informants across Eurasia."
+      }
+    ];
+
+    // ==========================================
+    // 4. INTERACTIVE CLEARANCE TERMINAL & CREDENTIAL VAULT
+    // ==========================================
+    const terminalOutput = document.getElementById('terminal-output');
+    const terminalForm = document.getElementById('terminal-form');
+    const terminalInput = document.getElementById('terminal-input');
+    const credentialVaultForm = document.getElementById('credential-vault-form');
+    const vaultUsernameInput = document.getElementById('vault-username');
+    const vaultPasswordInput = document.getElementById('vault-password');
+    const toggleAuthDrawerBtn = document.getElementById('toggle-auth-drawer-btn');
+
+    // SHA-256 digests of clearance policies (zero plaintext usernames or passwords in source)
+    const CLEARANCE_POLICIES = [
+      {
+        level: 2,
+        requiresUsername: true,
+        passwordHash: 'b0f1b9bc7da8425e32f0a5128a52c8724e4c7c412894c66d4a493efca0cf69f7',
+        allowedUserHashes: [
+          '62e235c04926c31f92a3572a0cc43a6fb5d6a6b8434a62582c897151377d81d7',
+          '56f0c9c6b6aa672b6f35c504d49101f4c762e39a4095c34a4b35714734d9217b',
+          '438e2b58e83556fb5d33f1b7bc621d26e10d1741247d3d4b82c7d79d2d80c82e'
+        ]
+      },
+      {
+        level: 3,
+        requiresUsername: false,
+        passwordHash: '79fc2f14d812e97f0f2994749c469b754f2f2b5a24a84d35d85861e614e3d4f8',
+        allowedUserHashes: []
+      },
+      {
+        level: 4,
+        requiresUsername: true,
+        passwordHash: 'c882bb6a12d54f44a8e4378b1b1f710d0f376d8d41094801f8a6e2d02f8b0c46',
+        allowedUserHashes: [
+          '69c383b43b116180a16a64c22e3c82c01f0b17f5f680f5848d2948be32f1e140',
+          '79112c276511fb392bf218771b9575df9e6e0a236b4ab6e621f43ef9882765c3',
+          'b56888fb975bc7e400b712a98817d568f028e88c31637b2bbeb63f9c0204b1be'
+        ]
+      },
+      {
+        level: 5,
+        requiresUsername: true,
+        passwordHash: 'f9a4b731b7d3072d0f7817f6e9b0a173c98744e5e0734227b698a09d0e89993c',
+        allowedUserHashes: [
+          'ed8ef4f5cc8d4e15db7bd26799640b1817629804eb7c0e9e51949873d0b550b2',
+          'b3eb3338e73a3c74d562d68ab6c2017b058281c2b2d307b42b878c4931d6fc2b',
+          '9739c2b21c5e549093f6682f3ebef042b62165c7f676414f701eb24be6940986'
+        ]
+      }
+    ];
+
+    // Track real unmasked terminal input so onlookers cannot read passcodes after "auth "
+    let realTerminalValue = '';
+
+    // Synchronous SHA-256 implementation (works offline & across all contexts)
+    function sha256Hex(ascii) {
+      function rightRotate(value, amount) {
+        return (value >>> amount) | (value << (32 - amount));
+      }
+      const mathPow = Math.pow;
+      const maxWord = mathPow(2, 32);
+      let result = '';
+      const words = [];
+      const asciiBitLength = ascii.length * 8;
+
+      const hash = sha256Hex.h = sha256Hex.h || [];
+      const k = sha256Hex.k = sha256Hex.k || [];
+      let primeCounter = k.length;
+
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (let i = 0; i < 313; i += candidate) {
+            isComposite[i] = candidate;
+          }
+          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+
+      ascii += '\x80';
+      while ((ascii.length % 64) - 56) ascii += '\x00';
+      for (let i = 0; i < ascii.length; i++) {
+        const j = ascii.charCodeAt(i);
+        words[i >> 2] |= j << (((3 - i) % 4) * 8);
+      }
+      words[words.length] = (asciiBitLength / maxWord) | 0;
+      words[words.length] = asciiBitLength;
+
+      for (let j = 0; j < words.length; ) {
+        const w = words.slice(j, (j += 16));
+        const oldHash = hash.slice(0);
+        const state = oldHash.slice(0);
+
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = state[0], e = state[4];
+          const temp1 = state[7] +
+            (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+            ((e & state[5]) ^ (~e & state[6])) +
+            k[i] +
+            (w[i] = i < 16 ? w[i] : (
+              w[i - 16] +
+              (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+              w[i - 7] +
+              (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+            ) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+            ((a & state[1]) ^ (a & state[2]) ^ (state[1] & state[2]));
+
+          state.unshift((temp1 + temp2) | 0);
+          state[4] = (state[4] + temp1) | 0;
+          state.pop();
+        }
+
+        for (let i = 0; i < 8; i++) {
+          hash[i] = (hash[i] + state[i]) | 0;
+        }
+      }
+
+      const finalHash = hash.slice(0);
+      sha256Hex.h = null;
+      sha256Hex.k = null;
+
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+          const b = (finalHash[i] >> (j * 8)) & 255;
+          result += (b < 16 ? '0' : '') + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    function appendTerminalLine(text, colorClass = 'text-slate-300') {
+      const line = document.createElement('div');
+      line.className = colorClass;
+      line.innerHTML = text;
+      terminalOutput.appendChild(line);
+      terminalOutput.scrollTop = terminalOutput.scrollHeight;
+    }
+
+    function setClearanceLevel(level, operativeName = null) {
+      const tier = CLEARANCE_TIERS[level] || CLEARANCE_TIERS[1];
+      currentClearance = level;
+      activeOperativeName = operativeName ? operativeName.toUpperCase() : null;
+
+      const badgeLabel = document.getElementById('clearance-label');
+      const dot = document.getElementById('clearance-dot');
+
+      badgeLabel.textContent = activeOperativeName
+        ? `${tier.label} // AGENT ${activeOperativeName}`
+        : tier.label;
+      badgeLabel.className = tier.badgeClass;
+      dot.className = tier.dotClass;
+
+      // Reset global declassify if downgraded below Level 5
+      if (currentClearance < 5 && allDeclassified) {
+        allDeclassified = false;
+        const labelSpan = toggleAllRedactionsBtn.querySelector('span');
+        if (labelSpan) labelSpan.textContent = 'DECLASSIFY ALL';
+      }
+
+      const activeFilter = document.querySelector('.mission-filter-btn.active')?.dataset.filter || 'ALL';
+      renderMissions(activeFilter);
+      renderDossiers();
+    }
+
+    function verifyClearanceCredentials(rawUsername, rawPassword) {
+      const normUser = (rawUsername || '').trim().replace(/\s+/g, ' ').toLowerCase();
+      const normPass = (rawPassword || '').trim().toLowerCase();
+
+      if (!normPass) {
+        return { ok: false, reason: 'MISSING_PASSCODE' };
+      }
+
+      const passHash = sha256Hex(normPass);
+      const matchedPolicy = CLEARANCE_POLICIES.find(p => p.passwordHash === passHash);
+
+      if (!matchedPolicy) {
+        return { ok: false, reason: 'INVALID_CREDENTIALS' };
+      }
+
+      if (!matchedPolicy.requiresUsername) {
+        return {
+          ok: true,
+          level: matchedPolicy.level,
+          operative: normUser || null
+        };
+      }
+
+      if (!normUser) {
+        return { ok: false, reason: 'USERNAME_REQUIRED', level: matchedPolicy.level };
+      }
+
+      const userHash = sha256Hex(normUser);
+      if (matchedPolicy.allowedUserHashes.includes(userHash)) {
+        return {
+          ok: true,
+          level: matchedPolicy.level,
+          operative: normUser
+        };
+      }
+
+      return { ok: false, reason: 'INVALID_USERNAME' };
+    }
+
+    function maskTerminalDisplay(raw) {
+      const pipeMatch = raw.match(/^(\s*auth\s+[^|]+\|\s*)(.*)$/i);
+      if (pipeMatch) {
+        return pipeMatch[1] + '•'.repeat(pipeMatch[2].length);
+      }
+      const match = raw.match(/^(\s*auth\s+)(.*)$/i);
+      if (match) {
+        return match[1] + '•'.repeat(match[2].length);
+      }
+      return raw;
+    }
+
+    // Intercept terminal typing to mask passcode characters after "auth "
+    terminalInput.addEventListener('beforeinput', (e) => {
+      const start = terminalInput.selectionStart ?? realTerminalValue.length;
+      const end = terminalInput.selectionEnd ?? realTerminalValue.length;
+
+      if (e.inputType === 'insertText' || e.inputType === 'insertFromPaste') {
+        const inserted = e.data ?? '';
+        realTerminalValue = realTerminalValue.slice(0, start) + inserted + realTerminalValue.slice(end);
+        e.preventDefault();
+        terminalInput.value = maskTerminalDisplay(realTerminalValue);
+        const newPos = start + inserted.length;
+        terminalInput.setSelectionRange(newPos, newPos);
+      } else if (e.inputType === 'deleteContentBackward') {
+        if (start === end && start > 0) {
+          realTerminalValue = realTerminalValue.slice(0, start - 1) + realTerminalValue.slice(end);
+          e.preventDefault();
+          terminalInput.value = maskTerminalDisplay(realTerminalValue);
+          terminalInput.setSelectionRange(start - 1, start - 1);
+        } else if (start !== end) {
+          realTerminalValue = realTerminalValue.slice(0, start) + realTerminalValue.slice(end);
+          e.preventDefault();
+          terminalInput.value = maskTerminalDisplay(realTerminalValue);
+          terminalInput.setSelectionRange(start, start);
+        }
+      } else if (e.inputType === 'deleteContentForward') {
+        if (start === end && start < realTerminalValue.length) {
+          realTerminalValue = realTerminalValue.slice(0, start) + realTerminalValue.slice(start + 1);
+          e.preventDefault();
+          terminalInput.value = maskTerminalDisplay(realTerminalValue);
+          terminalInput.setSelectionRange(start, start);
+        } else if (start !== end) {
+          realTerminalValue = realTerminalValue.slice(0, start) + realTerminalValue.slice(end);
+          e.preventDefault();
+          terminalInput.value = maskTerminalDisplay(realTerminalValue);
+          terminalInput.setSelectionRange(start, start);
+        }
+      }
+    });
+
+    terminalInput.addEventListener('input', () => {
+      if (terminalInput.value.length !== realTerminalValue.length) {
+        realTerminalValue = terminalInput.value;
+      }
+      const pos = terminalInput.selectionStart;
+      terminalInput.value = maskTerminalDisplay(realTerminalValue);
+      if (pos !== null) terminalInput.setSelectionRange(pos, pos);
+    });
+
+    function handleAuthOutcome(result, sourceLabel = 'TERMINAL') {
+      if (result.ok) {
+        const tier = CLEARANCE_TIERS[result.level];
+        setClearanceLevel(result.level, result.operative);
+        const agentTag = result.operative ? ` // AGENT ${result.operative.toUpperCase()}` : '';
+        appendTerminalLine(
+          `[${sourceLabel}] ACCESS GRANTED: ${tier.label}${agentTag} verified. Level ${result.level} operations &amp; dossiers unlocked.`,
+          'text-emerald-400'
+        );
+        showToast('CLEARANCE ELEVATED', `${tier.label}${agentTag} active.`, 'success');
+      } else if (result.reason === 'USERNAME_REQUIRED') {
+        const tier = CLEARANCE_TIERS[result.level];
+        appendTerminalLine(
+          `[${sourceLabel}] USERNAME REQUIRED: ${tier.label} requires an authorized operative username alongside your passcode. Use the Credential Vault above or type <span class="text-gold-400">auth &lt;username&gt; | &lt;passcode&gt;</span>.`,
+          'text-amber-400'
+        );
+        vaultUsernameInput.focus();
+        showToast('USERNAME REQUIRED', `${tier.label} requires an authorized operative username.`, 'gold');
+      } else {
+        appendTerminalLine(
+          `[${sourceLabel}] ACCESS DENIED: Unrecognized operative username or cryptographic passcode. Incident logged at Kolkata HQ.`,
+          'text-rose-400'
+        );
+        showToast('SECURITY ALERT', 'Invalid operative credentials entered.', 'danger');
+      }
+    }
+
+    credentialVaultForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const userVal = vaultUsernameInput.value;
+      const passVal = vaultPasswordInput.value;
+      vaultPasswordInput.value = '';
+      const result = verifyClearanceCredentials(userVal, passVal);
+      handleAuthOutcome(result, 'VAULT');
+    });
+
+    toggleAuthDrawerBtn.addEventListener('click', () => {
+      credentialVaultForm.classList.toggle('hidden');
+      if (!credentialVaultForm.classList.contains('hidden')) {
+        vaultUsernameInput.focus();
+      }
+    });
+
+    function executeTerminalCommand(rawCmd) {
+      const cmd = rawCmd.trim();
+      if (!cmd) return;
+
+      const displayCmd = maskTerminalDisplay(cmd);
+      appendTerminalLine(`<span class="text-gold-500">eagle@kolkata:~$</span> ${displayCmd}`, 'text-slate-100');
+
+      const parts = cmd.split(/\s+/);
+      const base = parts[0].toLowerCase();
+      const rest = cmd.slice(parts[0].length).trim();
+
+      switch (base) {
+        case 'help':
+          appendTerminalLine(`Available protocols:
+            <br/>&nbsp;&nbsp;<span class="text-gold-400">auth &lt;passcode&gt;</span>              - Authenticate password-only clearance (Level 3)
+            <br/>&nbsp;&nbsp;<span class="text-gold-400">auth &lt;user&gt; | &lt;passcode&gt;</span>   - Authenticate named operative clearance (Levels 2, 4, 5)
+            <br/>&nbsp;&nbsp;<span class="text-gold-400">login</span>                        - Focus the dual-field Credential Vault above
+            <br/>&nbsp;&nbsp;<span class="text-gold-400">status</span>                       - Display active clearance tier, operative ID, &amp; Bengal grid
+            <br/>&nbsp;&nbsp;<span class="text-gold-400">nodes</span>                        - List all 8 active Golden Eagles sites across West Bengal
+            <br/>&nbsp;&nbsp;<span class="text-gold-400">scan</span>                         - Sweep West Bengal regional relays for rogue beacons
+            <br/>&nbsp;&nbsp;<span class="text-gold-400">declassify</span>                   - Toggle global redaction masks (Requires Level 5 Golden)
+            <br/>&nbsp;&nbsp;<span class="text-gold-400">clear</span>                        - Purge terminal screen buffer`);
+          break;
+
+        case 'login':
+          credentialVaultForm.classList.remove('hidden');
+          vaultUsernameInput.focus();
+          appendTerminalLine('Credential Vault focused. Enter your operative username (optional for Level 3) and passcode.', 'text-gold-400');
+          break;
+
+        case 'nodes':
+          appendTerminalLine(`WEST BENGAL ACTIVE INSTALLATIONS (EST. 2021):
+            <br/>&nbsp;&nbsp;[01] <span class="text-gold-400">KOLKATA HQ</span>     — Salt Lake Sector V &amp; Alipore Sub-Vault
+            <br/>&nbsp;&nbsp;[02] <span class="text-gold-400">HOWRAH NODE</span>    — Shibpur Riverfront &amp; Rail Transit Command
+            <br/>&nbsp;&nbsp;[03] <span class="text-gold-400">SILIGURI NODE</span>  — Bagdogra / Chicken's Neck Strategic Corridor
+            <br/>&nbsp;&nbsp;[04] <span class="text-gold-400">DARJEELING</span>     — Tiger Hill High-Altitude SIGINT Post
+            <br/>&nbsp;&nbsp;[05] <span class="text-gold-400">HALDIA PORT</span>    — Bay of Bengal Maritime &amp; Subsea Cable Command
+            <br/>&nbsp;&nbsp;[06] <span class="text-gold-400">SUNDARBANS</span>     — Gosaba Delta Amphibious Recon Outpost
+            <br/>&nbsp;&nbsp;[07] <span class="text-gold-400">DURGAPUR</span>       — Damodar Valley Industrial Cyber Sub-Station
+            <br/>&nbsp;&nbsp;[08] <span class="text-gold-400">KHARAGPUR</span>      — Western Frontier Cryptanalysis Lab`);
+          break;
+
+        case 'auth': {
+          let userPart = '';
+          let passPart = rest;
+          if (rest.includes('|')) {
+            const segments = rest.split('|');
+            userPart = segments[0].trim();
+            passPart = segments.slice(1).join('|').trim();
+          }
+          const result = verifyClearanceCredentials(userPart, passPart);
+          handleAuthOutcome(result, 'TERMINAL');
+          break;
+        }
+
+        case 'status': {
+          const activeTier = CLEARANCE_TIERS[currentClearance];
+          const operativeLine = activeOperativeName
+            ? `<br/>&nbsp;&nbsp;Active Operative : <span class="text-emerald-400">AGENT ${activeOperativeName}</span>`
+            : '';
+          appendTerminalLine(`SYSTEM TELEMETRY (EST. 2021 // WEST BENGAL):
+            <br/>&nbsp;&nbsp;Active Clearance : <span class="text-gold-400">${activeTier.label}</span>${operativeLine}
+            <br/>&nbsp;&nbsp;Primary Hub      : <span class="text-emerald-400">WB-KOL-SECTOR-V [LOCKED]</span>
+            <br/>&nbsp;&nbsp;Regional Grid    : <span class="text-slate-200">8/8 WEST BENGAL NODES ONLINE</span>
+            <br/>&nbsp;&nbsp;Clearance Matrix :
+            <br/>&nbsp;&nbsp;&nbsp;&nbsp;[LVL 1] PUBLIC   — General overview &amp; open briefings ${currentClearance >= 1 ? '<span class="text-emerald-400">[UNLOCKED]</span>' : ''}
+            <br/>&nbsp;&nbsp;&nbsp;&nbsp;[LVL 2] LEVEL 2  — Named operative recon &amp; field logs ${currentClearance >= 2 ? '<span class="text-emerald-400">[UNLOCKED]</span>' : '<span class="text-slate-500">[LOCKED]</span>'}
+            <br/>&nbsp;&nbsp;&nbsp;&nbsp;[LVL 3] LEVEL 3  — Passcode-verified covert operations ${currentClearance >= 3 ? '<span class="text-emerald-400">[UNLOCKED]</span>' : '<span class="text-slate-500">[LOCKED]</span>'}
+            <br/>&nbsp;&nbsp;&nbsp;&nbsp;[LVL 4] EAGLE    — Named counter-intelligence &amp; handlers ${currentClearance >= 4 ? '<span class="text-emerald-400">[UNLOCKED]</span>' : '<span class="text-slate-500">[LOCKED]</span>'}
+            <br/>&nbsp;&nbsp;&nbsp;&nbsp;[LVL 5] GOLDEN   — Directorate Black Vault &amp; global declassify ${currentClearance >= 5 ? '<span class="text-emerald-400">[UNLOCKED]</span>' : '<span class="text-slate-500">[LOCKED]</span>'}`);
+          break;
+        }
+
+        case 'scan':
+          appendTerminalLine('Initiating counter-surveillance sweep across Kolkata, Howrah, Siliguri, and Haldia relays...', 'text-amber-300');
+          setTimeout(() => {
+            appendTerminalLine('SWEEP COMPLETE: 0 hostile trackers detected across West Bengal grid. Onion routing integrity 100%.', 'text-emerald-400');
+          }, 500);
+          break;
+
+        case 'declassify':
+          if (currentClearance < 5) {
+            appendTerminalLine('ACCESS DENIED: Global declassification requires LEVEL 5 (GOLDEN) clearance.', 'text-rose-400');
+            showToast('CLEARANCE INSUFFICIENT', 'Level 5 (Golden) required for global declassify.', 'danger');
+            break;
+          }
+          toggleAllRedactions();
+          appendTerminalLine(`Dossier redaction state toggled: ${allDeclassified ? 'DECLASSIFIED' : 'REDACTED'}.`, 'text-gold-400');
+          break;
+
+        case 'clear':
+          terminalOutput.innerHTML = '';
+          break;
+
+        default:
+          appendTerminalLine(`Unknown command '${base}'. Type <span class="text-gold-400">help</span> for directive list.`, 'text-rose-400');
+      }
+    }
+
+    terminalForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const commandToRun = realTerminalValue || terminalInput.value;
+      realTerminalValue = '';
+      terminalInput.value = '';
+      executeTerminalCommand(commandToRun);
+    });
+
+    // ==========================================
+    // 5. ACTIVE MISSIONS BOARD & FILTERING
+    // ==========================================
+    const missionsGrid = document.getElementById('missions-grid');
+    const filterButtons = document.querySelectorAll('.mission-filter-btn');
+
+    function getStatusBadge(status) {
+      switch (status) {
+        case 'ACTIVE':
+          return 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40';
+        case 'COVERT':
+          return 'bg-gold-500/15 text-gold-400 border-gold-500/40';
+        case 'COMPROMISED':
+          return 'bg-rose-500/15 text-rose-400 border-rose-500/40 animate-pulse';
+        case 'COMPLETED':
+          return 'bg-slate-500/15 text-slate-400 border-slate-500/40';
+        default:
+          return 'bg-obsidian-800 text-slate-300 border-obsidian-600';
+      }
+    }
+
+    function renderMissions(filter = 'ALL') {
+      const filtered = filter === 'ALL'
+        ? missionsData
+        : missionsData.filter(m => m.status === filter);
+
+      missionsGrid.innerHTML = filtered.map(mission => {
+        const isLocked = currentClearance < mission.clearanceReq;
+        const reqTier = CLEARANCE_TIERS[mission.clearanceReq] || CLEARANCE_TIERS[1];
+
+        return `
+          <article class="rounded-2xl bg-obsidian-900 border ${isLocked ? 'border-obsidian-700/70' : 'border-obsidian-700 hover:border-gold-500/50'} p-6 flex flex-col justify-between transition-all shadow-lg group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="font-mono text-xs text-gold-500 font-bold">${mission.id}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold border ${getStatusBadge(mission.status)}">
+                  ${mission.status}
+                </span>
+              </div>
+
+              <h3 class="text-lg font-bold text-white group-hover:text-gold-400 transition-colors mb-1">
+                ${mission.codename}
+              </h3>
+              <div class="flex items-center gap-1.5 text-xs font-mono text-slate-400 mb-4">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-500"></i>
+                <span>${mission.sector}</span>
+              </div>
+
+              ${isLocked ? `
+                <div class="p-4 rounded-xl bg-obsidian-950 border border-dashed border-amber-500/30 text-center space-y-2 my-2">
+                  <i data-lucide="lock" class="w-5 h-5 text-amber-400 mx-auto"></i>
+                  <div class="font-mono text-xs text-amber-400 font-bold">${reqTier.label} REQUIRED</div>
+                  <p class="text-[11px] text-slate-500">Authenticate in the Security Terminal above to view mission parameters.</p>
+                </div>
+              ` : `
+                <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                  ${mission.summary}
+                </p>
+              `}
+            </div>
+
+            <div class="pt-4 border-t border-obsidian-800 flex items-center justify-between text-xs font-mono">
+              <span class="text-slate-400">LEAD: <strong class="text-slate-200">${isLocked ? 'REDACTED' : mission.lead}</strong></span>
+              <span class="text-slate-400">THREAT: <strong class="${mission.threat === 'CRITICAL' || mission.threat === 'SEVERE' ? 'text-rose-400' : 'text-gold-400'}">${mission.threat}</strong></span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    filterButtons.forEach(btn => {
+    function handleRedactionReveal(el) {
+      const reqLevel = parseInt(el.dataset.reqLevel || '2', 10);
+      if (currentClearance < reqLevel) {
+        const reqTier = CLEARANCE_TIERS[reqLevel] || CLEARANCE_TIERS[2];
+        showToast('CLEARANCE LOCKED', `${reqTier.label} required to inspect this record.`, 'danger');
+        return;
+      }
+      el.classList.toggle('revealed');
+      if (el.classList.contains('revealed')) {
+        el.classList.remove('bg-slate-200', 'text-slate-200');
+        el.classList.add('bg-gold-500/20', 'text-gold-300');
+      } else if (!allDeclassified) {
+        el.classList.add('bg-slate-200', 'text-slate-200');
+        el.classList.remove('bg-gold-500/20', 'text-gold-300');
+      }
+    }
+
+    function renderDossiers() {
+      dossiersGrid.innerHTML = dossiersData.map(agent => {
+        const isLocked = currentClearance < agent.clearanceReq;
+        const reqTier = CLEARANCE_TIERS[agent.clearanceReq] || CLEARANCE_TIERS[2];
+
+        return `
+        <div class="rounded-2xl bg-obsidian-900 border border-obsidian-700 hover:border-gold-500/40 p-6 space-y-5 transition-all shadow-lg">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <!-- Stylized Tactical Avatar -->
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-gold-500/20 to-obsidian-950 border border-gold-500/40 flex items-center justify-center font-mono font-bold text-gold-400 text-sm">
+                ${agent.code}
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white tracking-wide">AGENT ${agent.codename}</h3>
+                <p class="text-xs font-mono text-gold-400">${agent.role}</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-obsidian-950 border border-obsidian-700 font-mono text-[10px] text-emerald-400">
+              ${agent.status}
+            </span>
+          </div>
+
+          <!-- Dossier Metadata with Interactive Redacted Spans -->
+          <div class="space-y-2.5 text-xs font-mono bg-obsidian-950/90 p-4 rounded-xl border border-obsidian-800">
+            <div class="flex justify-between items-center gap-2">
+              <span class="text-slate-500">CLEARANCE GATE:</span>
+              <span class="text-[11px] ${isLocked ? 'text-amber-400' : 'text-emerald-400'} font-bold">
+                ${isLocked ? `LOCKED (${reqTier.label})` : `UNLOCKED (${reqTier.label})`}
+              </span>
+            </div>
+
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-500">CIVILIAN ID:</span>
+              <span tabindex="0" role="button" data-req-level="${agent.clearanceReq}" aria-label="Reveal civilian identity" onclick="handleRedactionReveal(this)" class="redacted-bar cursor-pointer select-none px-1.5 py-0.5 rounded bg-slate-200 text-slate-200 transition-colors">
+                ${isLocked ? '[CLASSIFIED RECORD]' : agent.realName}
+              </span>
+            </div>
+
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-500">ORIGIN NODE:</span>
+              <span tabindex="0" role="button" data-req-level="${agent.clearanceReq}" aria-label="Reveal origin location" onclick="handleRedactionReveal(this)" class="redacted-bar cursor-pointer select-none px-1.5 py-0.5 rounded bg-slate-200 text-slate-200 transition-colors">
+                ${isLocked ? '[CLASSIFIED NODE]' : agent.origin}
+              </span>
+            </div>
+
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-500">CONFIRMED OPS:</span>
+              <span class="text-slate-200 font-bold">${agent.missionsCount}</span>
+            </div>
+
+            <div class="pt-2 border-t border-obsidian-800">
+              <span class="text-slate-500 block mb-1">PSYCH / FIELD NOTE:</span>
+              <span tabindex="0" role="button" data-req-level="${agent.clearanceReq}" aria-label="Reveal field note" onclick="handleRedactionReveal(this)" class="redacted-bar inline-block cursor-pointer select-none px-1.5 py-1 rounded bg-slate-200 text-slate-200 transition-colors leading-relaxed">
+                ${isLocked ? `Authenticate at ${reqTier.label} in the terminal to unlock field notes.` : agent.note}
+              </span>
+            </div>
+          </div>
+
+          <div class="text-xs text-slate-400">
+            <strong class="text-slate-300">Primary Specialty:</strong> ${agent.specialty}
+          </div>
+        </div>
+      `;
+      }).join('');
+
+      applyGlobalRedactionState();
+    }
+
+    function applyGlobalRedactionState() {
+      document.querySelectorAll('.redacted-bar').forEach(el => {
+        const reqLevel = parseInt(el.dataset.reqLevel || '2', 10);
+        if (allDeclassified && currentClearance >= 5) {
+          el.classList.remove('bg-slate-200', 'text-slate-200');
+          el.classList.add('bg-gold-500/20', 'text-gold-300');
+        } else if (!el.classList.contains('revealed') || currentClearance < reqLevel) {
+          el.classList.remove('revealed');
+          el.classList.add('bg-slate-200', 'text-slate-200');
+          el.classList.remove('bg-gold-500/20', 'text-gold-300');
+        }
+      });
+    }
+
+    function toggleAllRedactions() {
+      if (currentClearance < 5) {
+        showToast('GOLDEN CLEARANCE REQUIRED', 'Level 5 (Golden) authorization is required to declassify all dossiers.', 'danger');
+        return;
+      }
+      allDeclassified = !allDeclassified;
+      const labelSpan = toggleAllRedactionsBtn.querySelector('span');
+      if (labelSpan) {
+        labelSpan.textContent = allDeclassified ? 'REDACT ALL' : 'DECLASSIFY ALL';
+      }
+      applyGlobalRedactionState();
+    }
+
+    toggleAllRedactionsBtn.addEventListener('click', toggleAllRedactions);
+
+    // ==========================================
+    // 7. CIPHER ENCODER / DECODER ENGINE
+    // ==========================================
+    const cipherInput = document.getElementById('cipher-input');
+    const cipherOutput = document.getElementById('cipher-output');
+    const cipherKey = document.getElementById('cipher-key');
+    const cipherAlgo = document.getElementById('cipher-algo');
+
+    function vigenereProcess(text, key, encrypt = true) {
+      const cleanKey = (key.replace(/[^A-Za-z]/g, '') || 'EAGLE').toUpperCase();
+      let result = '';
+      let keyIndex = 0;
+
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        const code = char.charCodeAt(0);
+
+        if (code >= 65 && code <= 90) {
+          const shift = cleanKey.charCodeAt(keyIndex % cleanKey.length) - 65;
+          const offset = encrypt ? (code - 65 + shift) % 26 : (code - 65 - shift + 26) % 26;
+          result += String.fromCharCode(offset + 65);
+          keyIndex++;
+        } else if (code >= 97 && code <= 122) {
+          const shift = cleanKey.charCodeAt(keyIndex % cleanKey.length) - 65;
+          const offset = encrypt ? (code - 97 + shift) % 26 : (code - 97 - shift + 26) % 26;
+          result += String.fromCharCode(offset + 97);
+          keyIndex++;
+        } else {
+          result += char;
+        }
+      }
+      return result;
+    }
+
+    function hexXorProcess(text, key, encrypt = true) {
+      const cleanKey = key || 'EAGLE';
+      if (encrypt) {
+        let hex = '';
+        for (let i = 0; i < text.length; i++) {
+          const xored = text.charCodeAt(i) ^ cleanKey.charCodeAt(i % cleanKey.length);
+          hex += xored.toString(16).padStart(2, '0').toUpperCase();
+        }
+        return hex;
+      } else {
+        const sanitized = text.replace(/\s+/g, '');
+        if (sanitized.length % 2 !== 0 || !/^[0-9A-Fa-f]+$/.test(sanitized)) {
+          return '[ERROR: INVALID HEX-XOR CIPHERTEXT STREAM]';
+        }
+        let plain = '';
+        for (let i = 0; i < sanitized.length; i += 2) {
+          const byte = parseInt(sanitized.substr(i, 2), 16);
+          const charCode = byte ^ cleanKey.charCodeAt((i / 2) % cleanKey.length);
+          plain += String.fromCharCode(charCode);
+        }
+        return plain;
+      }
+    }
+
+    document.getElementById('btn-encrypt').addEventListener('click', () => {
+      const text = cipherInput.value;
+      const key = cipherKey.value;
+      const algo = cipherAlgo.value;
+      cipherOutput.value = algo === 'vigenere'
+        ? vigenereProcess(text, key, true)
+        : hexXorProcess(text, key, true);
+      showToast('PAYLOAD ENCRYPTED', `Secured using ${algo.toUpperCase()} protocol.`, 'gold');
+    });
+
+    document.getElementById('btn-decrypt').addEventListener('click', () => {
+      const text = cipherInput.value;
+      const key = cipherKey.value;
+      const algo = cipherAlgo.value;
+      cipherOutput.value = algo === 'vigenere'
+        ? vigenereProcess(text, key, false)
+        : hexXorProcess(text, key, false);
+      showToast('PAYLOAD DECRYPTED', `Processed with key '${key.toUpperCase() || 'EAGLE'}'.`, 'success');
+    });
+
+    document.getElementById('load-sample-cipher').addEventListener('click', () => {
+      cipherAlgo.value = 'vigenere';
+      cipherKey.value = 'EAGLE';
+      cipherInput.value = 'VLRJIZASGW EX WLMFVAV FSWLRMGEP TMIW 0400 MWX. WIGYVI XLI LEPHME QERMJMWX.';
+      showToast('INTERCEPT LOADED', 'Click DECRYPT with key EAGLE to reveal Bengal transmission.', 'gold');
+    });
+
+    document.getElementById('copy-cipher-btn').addEventListener('click', () => {
+      if (!cipherOutput.value) return;
+      cipherOutput.select();
+      document.execCommand('copy');
+      showToast('COPIED TO CLIPBOARD', 'Encrypted payload ready for dead-drop.', 'success');
+    });
+
+    // ==========================================
+    // 8. RECRUITMENT APPLICATION FORM
+    // ==========================================
+    const recruitmentForm = document.getElementById('recruitment-form');
+    const recruitmentReceipt = document.getElementById('recruitment-receipt');
+    const receiptHash = document.getElementById('receipt-hash');
+
+    recruitmentForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const codename = document.getElementById('rec-codename').value.trim().toUpperCase();
+      const randomHex = Array.from({ length: 12 }, () => Math.floor(Math.random() * 16).toString(16)).join('').toUpperCase();
+
+      receiptHash.textContent = `GE-${codename}-${randomHex}`;
+      recruitmentReceipt.classList.remove('hidden');
+      recruitmentForm.reset();
+
+      showToast('DOSSIER TRANSMITTED', `Candidate packet ${codename} uploaded to Black Vault.`, 'success');
+    });
+
+    // ==========================================
+    // 9. INITIALIZATION
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMissions('ALL');
+      renderDossiers();
+      // Pre-populate initial encrypted output
+      cipherOutput.value = vigenereProcess(cipherInput.value, cipherKey.value, true);
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
